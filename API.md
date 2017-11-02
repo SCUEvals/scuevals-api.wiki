@@ -1,0 +1,139 @@
+Parameters marked in **bold** are required. Those marked in _italics_ are optional.
+
+***
+
+`GET /departments`
+
+**university_id**: Which university to list departments for.
+
+**Sample Response**
+
+```
+[
+  {
+    "id": 2,
+    "abbr": "ACTG",
+    "school": "BUS"
+  },
+  ...
+]
+```
+
+* * *
+
+`GET /courses`
+
+**university_id**: Which university to list classes for.
+_quarter_id_: Limit the list to classes that were taught during a specific quarter.
+
+**Sample Response**
+
+```
+[
+  {
+    "id": 10,
+    "department": "ACTG",
+    "number": "142",
+    "title": "Business Law for Accountants",
+    "quarters": [
+      3720
+    ]
+  },
+  ...
+]
+```
+
+* * *
+
+`GET /majors`
+
+**university_id**: Which university to list departments for.
+
+**Sample Response**
+
+```
+[
+  {
+    "id": 205,
+    "name": "Ancient Studies"
+  },
+  ...
+]
+```
+
+* * *
+
+`GET /search`
+
+**university_id**: Which university to search in.
+**q**: The search query.
+_limit_: Limit the search to X number of results in each category (professors and courses). Defaults to 50.
+
+**Roles**: Student
+
+**Sample Response**
+
+```
+{
+  "courses": [
+    {
+      "id": 188,
+      "department": "CLAS",
+      "number": "109",
+      "title": "Hellenistic Age",
+      "quarters": [
+        3720
+      ]
+    },
+    ...
+  ],
+  "professors": [
+    {
+      "id": 22,
+      "first_name": "Bezanson",
+      "last_name": "Michelle F."
+    },
+    ...
+  ]
+}
+```
+
+* * *
+
+`PATCH /students/<id>`
+
+**graduation_year**: The planned graduation year. Has to be within 10 years of the current year (and not before).
+**gender**: The gender, should be one of the following values: **m**, **f**, **o** (for other).
+**majors**: A list of ids of majors. Has to be between 1 and 3 majors in total.
+
+**Roles**: Incomplete, Student
+
+**Sample Response**
+
+```
+{
+  'result': 'success',
+  'jwt': '<NEW_JWT>'
+}
+```
+
+* * *
+
+`POST /evaluations`
+
+**quarter_id**: The id of the quarter.
+**professor_id**: The id of the professor.
+**course_id**: The id of the course.
+**evaluation**: Key/value dictionary according to the latest evaluation specification.
+
+**Roles**: Student
+
+**Sample Response**
+
+`Status Code: 201`
+
+```
+{
+  'result': 'success'
+}
+```
