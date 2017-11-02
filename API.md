@@ -124,7 +124,7 @@ _limit_: Limit the search to X number of results in each category (professors an
 **quarter_id**: The id of the quarter.  
 **professor_id**: The id of the professor.  
 **course_id**: The id of the course.  
-**evaluation**: Key/value dictionary according to the latest evaluation specification.  
+**evaluation**: Key/value dictionary according to the latest [[evaluation specification|Evaluations]].  
 
 **Roles**: Student
 
