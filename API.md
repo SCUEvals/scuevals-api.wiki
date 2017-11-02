@@ -23,8 +23,8 @@ Parameters marked in **bold** are required. Those marked in _italics_ are option
 
 `GET /courses`
 
-**university_id**: Which university to list classes for.
-_quarter_id_: Limit the list to classes that were taught during a specific quarter.
+**university_id**: Which university to list classes for.  
+_quarter_id_: Limit the list to classes that were taught during a specific quarter.  
 
 **Sample Response**
 
@@ -47,7 +47,7 @@ _quarter_id_: Limit the list to classes that were taught during a specific quart
 
 `GET /majors`
 
-**university_id**: Which university to list departments for.
+**university_id**: Which university to list departments for.  
 
 **Sample Response**
 
@@ -65,9 +65,9 @@ _quarter_id_: Limit the list to classes that were taught during a specific quart
 
 `GET /search`
 
-**university_id**: Which university to search in.
-**q**: The search query.
-_limit_: Limit the search to X number of results in each category (professors and courses). Defaults to 50.
+**university_id**: Which university to search in.  
+**q**: The search query.  
+_limit_: Limit the search to X number of results in each category (professors and courses). Defaults to 50.  
 
 **Roles**: Student
 
@@ -102,9 +102,9 @@ _limit_: Limit the search to X number of results in each category (professors an
 
 `PATCH /students/<id>`
 
-**graduation_year**: The planned graduation year. Has to be within 10 years of the current year (and not before).
-**gender**: The gender, should be one of the following values: **m**, **f**, **o** (for other).
-**majors**: A list of ids of majors. Has to be between 1 and 3 majors in total.
+**graduation_year**: The planned graduation year. Has to be within 10 years of the current year (and not before).  
+**gender**: The gender, should be one of the following values: **m**, **f**, **o** (for other).  
+**majors**: A list of ids of majors. Has to be between 1 and 3 majors in total.  
 
 **Roles**: Incomplete, Student
 
@@ -121,10 +121,10 @@ _limit_: Limit the search to X number of results in each category (professors an
 
 `POST /evaluations`
 
-**quarter_id**: The id of the quarter.
-**professor_id**: The id of the professor.
-**course_id**: The id of the course.
-**evaluation**: Key/value dictionary according to the latest evaluation specification.
+**quarter_id**: The id of the quarter.  
+**professor_id**: The id of the professor.  
+**course_id**: The id of the course.  
+**evaluation**: Key/value dictionary according to the latest evaluation specification.  
 
 **Roles**: Student
 
