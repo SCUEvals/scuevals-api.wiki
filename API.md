@@ -4,8 +4,6 @@ Parameters marked in **bold** are required. Those marked in _italics_ are option
 
 `GET /departments`
 
-**university_id**: Which university to list departments for.
-
 **Sample Response**
 
 ```
@@ -23,7 +21,6 @@ Parameters marked in **bold** are required. Those marked in _italics_ are option
 
 `GET /courses`
 
-**university_id**: Which university to list classes for.  
 _quarter_id_: Limit the list to classes that were taught during a specific quarter.  
 
 **Sample Response**
@@ -47,8 +44,6 @@ _quarter_id_: Limit the list to classes that were taught during a specific quart
 
 `GET /majors`
 
-**university_id**: Which university to list departments for.  
-
 **Sample Response**
 
 ```
@@ -65,7 +60,6 @@ _quarter_id_: Limit the list to classes that were taught during a specific quart
 
 `GET /search`
 
-**university_id**: Which university to search in.  
 **q**: The search query.  
 _limit_: Limit the search to X number of results in each category (professors and courses). Defaults to 50.  
 
