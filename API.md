@@ -6,6 +6,8 @@ Parameters marked in **bold** are required. Those marked in _italics_ are option
 
 _quarter_id_: Limit the list to classes that were taught during a specific quarter.  
 
+**Roles**: Student
+
 **Sample Response**
 
 ```
@@ -26,6 +28,8 @@ _quarter_id_: Limit the list to classes that were taught during a specific quart
 * * *
 
 `GET /courses/<id>`
+
+**Roles**: Student
 
 **Sample Response**
 
@@ -61,6 +65,8 @@ _quarter_id_: Limit the list to classes that were taught during a specific quart
 ***
 
 `GET /departments`
+
+**Roles**: Student
 
 **Sample Response**
 
@@ -99,6 +105,8 @@ _quarter_id_: Limit the list to classes that were taught during a specific quart
 ***
 
 `GET /majors`
+
+**Roles**: Incomplete, Student
 
 **Sample Response**
 
