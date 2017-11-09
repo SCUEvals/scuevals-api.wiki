@@ -122,6 +122,61 @@ _quarter_id_: Limit the list to classes that were taught during a specific quart
 
 ***
 
+`GET /professors`
+
+**Roles**: Student
+
+**Sample Response**
+
+```
+[
+  {
+    "id": 1,
+    "first_name": "Mary",
+    "last_name": "Doe"
+  },
+  ...
+]
+```
+
+***
+
+`GET /professors/<id>`
+
+**Roles**: Student
+
+**Sample Response**
+
+```
+{
+  "id": 1,
+  "first_name": "Mary",
+  "last_name": "Doe",
+  "evaluations": [
+    {
+      "id": 1,
+      "quarter_id": 1,
+      "version": 1,
+      "data": {
+        "q1": "a1"
+      },
+      "course": {
+        "id": 1,
+        "name": "1",
+        "title": "Math Course",
+        "department": {
+          "id": 1,
+          "abbreviation": "MATH"
+        }
+      }
+    },
+    ...
+  ]
+}
+```
+
+***
+
 `GET /search`
 
 **q**: The search query.  
