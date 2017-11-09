@@ -2,23 +2,6 @@ Parameters marked in **bold** are required. Those marked in _italics_ are option
 
 ***
 
-`GET /departments`
-
-**Sample Response**
-
-```
-[
-  {
-    "id": 2,
-    "abbr": "ACTG",
-    "school": "BUS"
-  },
-  ...
-]
-```
-
-* * *
-
 `GET /courses`
 
 _quarter_id_: Limit the list to classes that were taught during a specific quarter.  
@@ -42,6 +25,79 @@ _quarter_id_: Limit the list to classes that were taught during a specific quart
 
 * * *
 
+`GET /courses/<id>`
+
+**Sample Response**
+
+```
+{
+  "id": 1,
+  "department": {
+    "id": 1,
+    "abbreviation": "MATH"
+  },
+  "name": "1",
+  "title": "Math Course",
+  "evaluations": [
+    {
+      "id": 1,
+      "quarter_id": 1,
+      "version": 1,
+      "data": {
+        "q1": "a1",
+        "q2": "a2"
+      },
+      "professor": {
+        "id": 1,
+        "first_name": "Ben",
+        "last_name": "Stiller"
+      }
+    },
+    ...
+  ]
+}
+```
+
+***
+
+`GET /departments`
+
+**Sample Response**
+
+```
+[
+  {
+    "id": 2,
+    "abbr": "ACTG",
+    "school": "BUS"
+  },
+  ...
+]
+```
+
+***
+
+`POST /evaluations`
+
+**quarter_id**: The id of the quarter.  
+**professor_id**: The id of the professor.  
+**course_id**: The id of the course.  
+**evaluation**: Key/value dictionary according to the latest [[evaluation specification|Evaluations]].  
+
+**Roles**: Student
+
+**Sample Response**
+
+`Status Code: 201`
+
+```
+{
+  'result': 'success'
+}
+```
+
+***
+
 `GET /majors`
 
 **Sample Response**
@@ -56,7 +112,7 @@ _quarter_id_: Limit the list to classes that were taught during a specific quart
 ]
 ```
 
-* * *
+***
 
 `GET /search`
 
@@ -92,7 +148,7 @@ _limit_: Limit the search to X number of results in each category (professors an
 }
 ```
 
-* * *
+***
 
 `PATCH /students/<id>`
 
@@ -108,26 +164,5 @@ _limit_: Limit the search to X number of results in each category (professors an
 {
   'result': 'success',
   'jwt': '<NEW_JWT>'
-}
-```
-
-* * *
-
-`POST /evaluations`
-
-**quarter_id**: The id of the quarter.  
-**professor_id**: The id of the professor.  
-**course_id**: The id of the course.  
-**evaluation**: Key/value dictionary according to the latest [[evaluation specification|Evaluations]].  
-
-**Roles**: Student
-
-**Sample Response**
-
-`Status Code: 201`
-
-```
-{
-  'result': 'success'
 }
 ```
