@@ -104,6 +104,31 @@ _quarter_id_: Limit the list to classes that were taught during a specific quart
 
 ***
 
+`PUT /evaluations/<id>/vote`
+
+**value**: The value of the vote. Should be either `u` for upvote or `d` for downvote.   
+
+**Roles**: Student
+
+Will return 201 if the vote did not previously exist, and 204 if the vote existed
+and the value was updated.
+
+**Sample Response**
+
+`Status Code: 201`
+
+***
+
+`DELETE /evaluations/<id>/vote`
+
+**Roles**: Student
+
+**Sample Response**
+
+`Status Code: 204`
+
+***
+
 `GET /majors`
 
 **Roles**: Incomplete, Student
