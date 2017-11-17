@@ -149,6 +149,9 @@ and the value was updated.
 
 `GET /professors`
 
+_course_id_: Limit the list to professors that taught the specified course.
+_quarter_id_: Limit the list to professors that taught during the specified quarter.
+
 **Roles**: Student
 
 **Sample Response**
