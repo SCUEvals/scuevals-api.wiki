@@ -51,6 +51,8 @@ _quarter_id_: Limit the list to classes that were taught during a specific quart
         "q1": "a1",
         "q2": "a2"
       },
+      "user_vote": "u",
+      "votes_score": 0,
       "professor": {
         "id": 1,
         "first_name": "Ben",
@@ -188,6 +190,8 @@ _quarter_id_: Limit the list to professors that taught during the specified quar
       "data": {
         "q1": "a1"
       },
+      "user_vote": "u",
+      "votes_score": 0,
       "course": {
         "id": 1,
         "name": "1",
