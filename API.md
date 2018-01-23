@@ -5,6 +5,7 @@ Parameters marked in **bold** are required. Those marked in _italics_ are option
 `GET /courses`
 
 _quarter_id_: Limit the list to classes that were taught during a specific quarter.  
+_professor_id_: Limit the list to classes that were taught by a specific professor.  
 
 **Roles**: Student
 
@@ -14,12 +15,9 @@ _quarter_id_: Limit the list to classes that were taught during a specific quart
 [
   {
     "id": 10,
-    "department": "ACTG",
     "number": "142",
     "title": "Business Law for Accountants",
-    "quarters": [
-      3720
-    ]
+    "department_id": 1
   },
   ...
 ]
@@ -36,12 +34,9 @@ _quarter_id_: Limit the list to classes that were taught during a specific quart
 ```
 {
   "id": 1,
-  "department": {
-    "id": 1,
-    "abbreviation": "MATH"
-  },
   "name": "1",
   "title": "Math Course",
+  "department_id": 1,
   "evaluations": [
     {
       "id": 1,
@@ -57,6 +52,11 @@ _quarter_id_: Limit the list to classes that were taught during a specific quart
         "id": 1,
         "first_name": "Ben",
         "last_name": "Stiller"
+      },
+      "author": {
+        "self": true,
+        "graduation_year": 2020,
+        "majors": [0]
       }
     },
     ...
@@ -188,18 +188,21 @@ _quarter_id_: Limit the list to professors that taught during the specified quar
       "quarter_id": 1,
       "version": 1,
       "data": {
-        "q1": "a1"
+        "q1": "a1",
+        "q2": "a2"
       },
       "user_vote": "u",
       "votes_score": 0,
       "course": {
         "id": 1,
-        "name": "1",
+        "number": "1",
         "title": "Math Course",
-        "department": {
-          "id": 1,
-          "abbreviation": "MATH"
-        }
+        "department_id": 1
+      },
+      "author": {
+        "self": true,
+        "graduation_year": 2020,
+        "majors": [0]
       }
     },
     ...
@@ -260,4 +263,27 @@ _limit_: Limit the search to X number of results in each category (professors an
   'result': 'success',
   'jwt': '<NEW_JWT>'
 }
+```
+
+* * *
+
+`GET /quarters`
+
+_course_id_: Limit the list to quarters during which a specific course was taught.  
+_professor_id_: Limit the list to quarters during which a specific professor taught.  
+
+**Roles**: Student
+
+**Sample Response**
+
+```
+[
+  {
+    "id": 10,
+    "year": "2018",
+    "name": "Winter",
+    "current": true
+  },
+  ...
+]
 ```
