@@ -46,6 +46,8 @@ _professor_id_: Limit the list to classes that were taught by a specific profess
         "q1": "a1",
         "q2": "a2"
       },
+      "display_grad_year": true,
+      "display_majors": false,
       "user_vote": "u",
       "votes_score": 0,
       "professor": {
@@ -90,6 +92,8 @@ _professor_id_: Limit the list to classes that were taught by a specific profess
 **quarter_id**: The id of the quarter.  
 **professor_id**: The id of the professor.  
 **course_id**: The id of the course.  
+**display_grad_year**: Whether the graduation year should be displayed with the evaluation.  
+**display_majors**: Whether the major(s) should be displayed with the evaluation.
 **evaluation**: Key/value dictionary according to the latest [[evaluation specification|Evaluations]].  
 
 **Roles**: Student
@@ -191,6 +195,8 @@ _quarter_id_: Limit the list to professors that taught during the specified quar
         "q1": "a1",
         "q2": "a2"
       },
+      "display_grad_year": true,
+      "display_majors": false,
       "user_vote": "u",
       "votes_score": 0,
       "course": {
