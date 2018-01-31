@@ -2,6 +2,37 @@ Parameters marked in **bold** are required. Those marked in _italics_ are option
 
 ***
 
+`GET /classes/<quarter_id>/<professor_id>/<course_id>`
+
+**Roles**: Student
+
+**Sample Response**
+
+```
+{
+  "course": {
+    "id": 1,
+    "number": "0",
+    "title": "What is Life",
+    "department_id": 1
+  },
+  "quarter": {
+    "id": 1,
+    "year": 2018,
+    "name": "Fall",
+    "current": false
+  },
+  "professor": {
+    "id": 1,
+    "first_name": "John",
+    "last_name": "Doe"
+  },
+  "user_posted": false
+}
+```
+
+***
+
 `GET /courses`
 
 _quarter_id_: Limit the list to classes that were taught during a specific quarter.  
@@ -23,7 +54,7 @@ _professor_id_: Limit the list to classes that were taught by a specific profess
 ]
 ```
 
-* * *
+***
 
 `GET /courses/<id>`
 
