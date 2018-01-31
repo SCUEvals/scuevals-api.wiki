@@ -118,6 +118,42 @@ _professor_id_: Limit the list to classes that were taught by a specific profess
 
 ***
 
+`GET /evaluations`
+
+**Roles**: Student
+
+**Sample Response**
+
+`Status Code: 200`
+
+```
+[
+  {
+    "id": 1,
+    "version": 1,
+    "data": {
+      // see evaluation spec
+    },
+    "votes_score": 0,
+    "quarter_id": 2,
+    "professor": {
+      "id": 3,
+      "first_name": "Thomas",
+      "last_name": "Ford"
+    },
+    "course": {
+      "id": 2,
+      "number": "1",
+      "title": "What is Life",
+      "department_id": 2
+    }
+  },
+  ...
+]
+```
+
+***
+
 `POST /evaluations`
 
 **quarter_id**: The id of the quarter.  
