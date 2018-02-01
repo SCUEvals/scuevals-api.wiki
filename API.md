@@ -177,6 +177,18 @@ _professor_id_: Limit the list to classes that were taught by a specific profess
 
 ***
 
+`DELETE /evaluations/<id>`
+
+A student can only delete their own evaluations.
+
+**Roles**: Student
+
+**Sample Response**
+
+`Status Code: 204`
+
+***
+
 `PUT /evaluations/<id>/vote`
 
 **value**: The value of the vote. Should be either `u` for upvote or `d` for downvote.   
