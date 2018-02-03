@@ -58,6 +58,8 @@ _professor_id_: Limit the list to classes that were taught by a specific profess
 
 `GET /courses/<id>`
 
+_embed_: Set to 'professors' to include a complete list of professors that taught this course.
+
 **Roles**: Student
 
 **Sample Response**
@@ -91,6 +93,14 @@ _professor_id_: Limit the list to classes that were taught by a specific profess
         "graduation_year": 2020,
         "majors": [0]
       }
+    },
+    ...
+  ]
+  "professors": [  // only if embed is set to 'professors'
+    {
+      "id": 1,
+      "first_name": "Mary",
+      "last_name": "Doe"
     },
     ...
   ]
@@ -256,6 +266,8 @@ _quarter_id_: Limit the list to professors that taught during the specified quar
 
 `GET /professors/<id>`
 
+_embed_: Set to 'courses' to include a complete list of courses this professor taught.
+
 **Roles**: Student
 
 **Sample Response**
@@ -289,6 +301,15 @@ _quarter_id_: Limit the list to professors that taught during the specified quar
         "graduation_year": 2020,
         "majors": [0]
       }
+    },
+    ...
+  ],
+  "courses": [ // only if embed is set to 'courses'
+    {
+      "id": 10,
+      "number": "142",
+      "title": "Business Law for Accountants",
+      "department_id": 1
     },
     ...
   ]
