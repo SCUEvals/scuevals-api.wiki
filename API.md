@@ -83,6 +83,7 @@ _embed_: Set to 'professors' to include a complete list of professors that taugh
       "display_majors": false,
       "user_vote": "u",
       "votes_score": 0,
+      "post_time": "2018-02-06T22:24:11.098122-08:00", // ISO 8601 format
       "professor": {
         "id": 1,
         "first_name": "Ben",
@@ -130,6 +131,8 @@ _embed_: Set to 'professors' to include a complete list of professors that taugh
 
 `GET /evaluations`
 
+Returns the current user's evaluations.
+
 **Roles**: Student
 
 **Sample Response**
@@ -145,6 +148,48 @@ _embed_: Set to 'professors' to include a complete list of professors that taugh
       // see evaluation spec
     },
     "votes_score": 0,
+    "post_time": "2018-02-06T22:24:11.098122-08:00", // ISO 8601 format
+    "quarter_id": 2,
+    "professor": {
+      "id": 3,
+      "first_name": "Thomas",
+      "last_name": "Ford"
+    },
+    "course": {
+      "id": 2,
+      "number": "1",
+      "title": "What is Life",
+      "department_id": 2
+    }
+  },
+  ...
+]
+```
+
+***
+
+`GET /evaluations/recent`
+
+_count_: Number of recent evaluations to return. Defaults to 10. Has to be between 1 and 25.
+
+Returns the most recent evaluations from all students.
+
+**Roles**: Student
+
+**Sample Response**
+
+`Status Code: 200`
+
+```
+[
+  {
+    "id": 1,
+    "version": 1,
+    "data": {
+      // see evaluation spec
+    },
+    "votes_score": 0,
+    "post_time": "2018-02-06T22:24:11.098122-08:00", // ISO 8601 format
     "quarter_id": 2,
     "professor": {
       "id": 3,
@@ -290,6 +335,7 @@ _embed_: Set to 'courses' to include a complete list of courses this professor t
       "display_majors": false,
       "user_vote": "u",
       "votes_score": 0,
+      "post_time": "2018-02-06T22:24:11.098122-08:00", // ISO 8601 format
       "course": {
         "id": 1,
         "number": "1",
