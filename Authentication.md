@@ -2,20 +2,21 @@
 
 ```
 {
-    "id": 4,
+    "id": 0,
     "university_id": 1,
     "email": "jdoe@scu.edu",
     "first_name": "John",
     "last_name": "Doe",
+    "picture": "https://lh3.googleusercontent.com/-ByXCWfs-xjA/AAAAAAAAAAAAAAAAA/rabka12c/s96-c/photo.jpg",
+    "type": "s",
+    "permissions": [
+      2
+    ],
     "gender": "m",
-    "picture": "lh3.googleusercontent.com/-ByXCWfs-xjA/rabkS2ia32c/s96-c/photo.jpg",
     "graduation_year": 2018,
     "majors": [
       44
-    ],
-    "roles": [
-      1
-    ],
+    ]
 }
 ```
 
